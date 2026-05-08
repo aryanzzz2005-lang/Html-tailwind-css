@@ -1,0 +1,745 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    tailwindcss 
+    <script src="https://cdn.tailwindcss.com"></script> -->
+
+<!-- css
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clifford: '#da373d',
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind.12 - Ready Made UI Designs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white text-gray-800">
+
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur shadow">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+            <!-- Logo -->
+            <h1 class="text-2xl font-bold text-purple-600">
+                Tailwond<span class="text-purple-800">.12</span>
+            </h1>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium">
+
+                <a href="#" class="hover:text-purple-600 transition">Home</a>
+                <a href="#features" class="hover:text-purple-600 transition">Features</a>
+                <a href="#services" class="hover:text-purple-600 transition">Services</a>
+                <a href="#ui" class="hover:text-purple-600 transition">UI Kits</a>
+                <a href="#pricing" class="hover:text-purple-600 transition">Pricing</a>
+                <a href="#contact" class="hover:text-purple-600 transition">Contact</a>
+
+                <button class="bg-purple-600 text-white px-5 py-2 rounded-lg hover:bg-purple-700 transition">
+                    Get UI
+                </button>
+
+            </nav>
+
+            <!-- Mobile Button -->
+            <button id="menuBtn" class="md:hidden text-3xl text-purple-600">
+                ☰
+            </button>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+
+            <div class="flex flex-col px-6 py-4 space-y-4 font-medium">
+
+                <a href="#" class="hover:text-purple-600">Home</a>
+                <a href="#features" class="hover:text-purple-600">Features</a>
+                <a href="#services" class="hover:text-purple-600">Services</a>
+                <a href="#ui" class="hover:text-purple-600">UI Kits</a>
+                <a href="#pricing" class="hover:text-purple-600">Pricing</a>
+                <a href="#contact" class="hover:text-purple-600">Contact</a>
+
+                <button class="bg-purple-600 text-white py-2 rounded-lg">
+                    Get UI
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- NAVBAR SCRIPT -->
+    <script>
+
+        const btn = document.getElementById("menuBtn");
+        const menu = document.getElementById("mobileMenu");
+
+        btn.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+
+    </script>
+
+
+    <!-- HERO WITH IMAGE SLIDER -->
+    <section class="relative h-[90vh] overflow-hidden">
+
+        <!-- Slides -->
+        <div id="slider" class="h-full w-full">
+
+            <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" class="w-full h-full object-cover">
+                <div
+                    class="absolute inset-0 bg-purple-900/70 flex flex-col justify-center items-center text-white text-center px-6">
+                    <h2 class="text-5xl font-bold mb-4">Ready Made Tailwind UI</h2>
+                    <p class="mb-6 text-lg">Build faster with Tailwond.12 components</p>
+                    <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold">
+                        Explore UI
+                    </button>
+                </div>
+            </div>
+
+            <div class="slide absolute inset-0 transition-opacity duration-700 opacity-0">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+                    class="w-full h-full object-cover">
+                <div
+                    class="absolute inset-0 bg-purple-900/70 flex flex-col justify-center items-center text-white text-center px-6">
+                    <h2 class="text-5xl font-bold mb-4">Modern UI Templates</h2>
+                    <p class="mb-6 text-lg">Beautiful designs for developers</p>
+                    <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold">
+                        View Templates
+                    </button>
+                </div>
+            </div>
+
+            <div class="slide absolute inset-0 transition-opacity duration-700 opacity-0">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+                    class="w-full h-full object-cover">
+                <div
+                    class="absolute inset-0 bg-purple-900/70 flex flex-col justify-center items-center text-white text-center px-6">
+                    <h2 class="text-5xl font-bold mb-4">Build Faster Websites</h2>
+                    <p class="mb-6 text-lg">Ready-to-use Tailwind components</p>
+                    <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SLIDER SCRIPT -->
+    <script>
+        let slides = document.querySelectorAll(".slide");
+        let index = 0;
+
+        setInterval(() => {
+            slides[index].classList.remove("opacity-100");
+            slides[index].classList.add("opacity-0");
+
+            index = (index + 1) % slides.length;
+
+            slides[index].classList.remove("opacity-0");
+            slides[index].classList.add("opacity-100");
+        }, 4000);
+    </script>
+
+    <!-- STATS -->
+    <section class="py-16 bg-purple-50">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 text-center gap-8">
+
+            <div>
+                <h3 class="text-4xl font-bold text-purple-600">250+</h3>
+                <p>UI Components</p>
+            </div>
+
+            <div>
+                <h3 class="text-4xl font-bold text-purple-600">50+</h3>
+                <p>Templates</p>
+            </div>
+
+            <div>
+                <h3 class="text-4xl font-bold text-purple-600">10k+</h3>
+                <p>Developers</p>
+            </div>
+
+            <div>
+                <h3 class="text-4xl font-bold text-purple-600">4.9★</h3>
+                <p>User Rating</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section id="features" class="max-w-7xl mx-auto py-20 px-6">
+
+        <h2 class="text-3xl font-bold text-center text-purple-600 mb-14">
+            Powerful Features
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-10">
+
+            <!-- Feature 1 -->
+            <div class="bg-white border border-purple-200 rounded-xl p-8 text-center shadow hover:shadow-xl transition">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/906/906334.png" class="w-16 mx-auto mb-6">
+
+                <h3 class="text-xl font-semibold text-purple-600 mb-3">
+                    Responsive UI
+                </h3>
+
+                <p class="text-gray-600">
+                    All components are fully responsive and optimized for mobile, tablet and desktop.
+                </p>
+
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bg-white border border-purple-200 rounded-xl p-8 text-center shadow hover:shadow-xl transition">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/2721/2721297.png" class="w-16 mx-auto mb-6">
+
+                <h3 class="text-xl font-semibold text-purple-600 mb-3">
+                    Modern Design
+                </h3>
+
+                <p class="text-gray-600">
+                    Clean and modern UI designs inspired by the latest SaaS trends.
+                </p>
+
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-white border border-purple-200 rounded-xl p-8 text-center shadow hover:shadow-xl transition">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" class="w-16 mx-auto mb-6">
+
+                <h3 class="text-xl font-semibold text-purple-600 mb-3">
+                    Easy Integration
+                </h3>
+
+                <p class="text-gray-600">
+                    Simply copy and paste components into your Tailwind project.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="bg-purple-50 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <h2 class="text-3xl font-bold text-center text-purple-600 mb-12">
+                Services
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="font-semibold text-purple-600 mb-3">Landing Pages</h3>
+                    <p>Modern startup landing pages.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="font-semibold text-purple-600 mb-3">Dashboard UI</h3>
+                    <p>Admin dashboards and panels.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="font-semibold text-purple-600 mb-3">Components</h3>
+                    <p>Buttons, forms, cards and more.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- POPULAR UI KITS -->
+    <section id="ui" class="max-w-7xl mx-auto py-20 px-6">
+
+        <h2 class="text-3xl font-bold text-center text-purple-600 mb-14">
+            Popular UI Kits
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-10">
+
+            <!-- UI 1 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-2xl overflow-hidden transition">
+
+                <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d" class="w-full h-56 object-cover">
+
+                <div class="p-6">
+
+                    <h3 class="text-xl font-semibold text-purple-600 mb-2">
+                        Admin Dashboard UI
+                    </h3>
+
+                    <p class="text-gray-600 mb-4">
+                        Modern admin panel with charts, tables and analytics.
+                    </p>
+
+                    <div class="flex gap-3">
+                        <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                            Preview
+                        </button>
+
+                        <button
+                            class="border border-purple-600 text-purple-600 px-4 py-2 rounded-lg hover:bg-purple-50">
+                            Download
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- UI 2 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-2xl overflow-hidden transition">
+
+                <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d"
+                    class="w-full h-56 object-cover">
+
+                <div class="p-6">
+
+                    <h3 class="text-xl font-semibold text-purple-600 mb-2">
+                        SaaS Landing Page
+                    </h3>
+
+                    <p class="text-gray-600 mb-4">
+                        Startup landing page with hero, pricing and CTA sections.
+                    </p>
+
+                    <div class="flex gap-3">
+                        <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                            Preview
+                        </button>
+
+                        <button
+                            class="border border-purple-600 text-purple-600 px-4 py-2 rounded-lg hover:bg-purple-50">
+                            Download
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- UI 3 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-2xl overflow-hidden transition">
+
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" class="w-full h-56 object-cover">
+
+                <div class="p-6">
+
+                    <h3 class="text-xl font-semibold text-purple-600 mb-2">
+                        E-commerce UI
+                    </h3>
+
+                    <p class="text-gray-600 mb-4">
+                        Beautiful online store layout with product cards.
+                    </p>
+
+                    <div class="flex gap-3">
+                        <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                            Preview
+                        </button>
+
+                        <button
+                            class="border border-purple-600 text-purple-600 px-4 py-2 rounded-lg hover:bg-purple-50">
+                            Download
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="bg-purple-50 py-20">
+        <div class="max-w-7xl mx-auto text-center">
+
+            <h2 class="text-3xl font-bold text-purple-600 mb-10">
+                How It Works
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">1. Choose UI</h3>
+                    <p>Select from our UI library.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">2. Copy Code</h3>
+                    <p>Copy Tailwind components easily.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">3. Build Faster</h3>
+                    <p>Launch your website quickly.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TESTIMONIALS -->
+    <section class="bg-purple-50 py-20">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <h2 class="text-3xl font-bold text-center text-purple-600 mb-14">
+                What Developers Say
+            </h2>
+
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
+
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full mr-4">
+
+                        <div>
+                            <h4 class="font-semibold">Rahul Sharma</h4>
+                            <p class="text-sm text-gray-500">Frontend Developer</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 mb-4">
+                        "Tailwond.12 saved me hours of UI design work. The components are clean and easy to integrate."
+                    </p>
+
+                    <div class="text-yellow-400 text-lg">
+                        ★★★★★
+                    </div>
+
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
+
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full mr-4">
+
+                        <div>
+                            <h4 class="font-semibold">Priya Patel</h4>
+                            <p class="text-sm text-gray-500">UI Designer</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 mb-4">
+                        "Beautiful Tailwind UI kits. Perfect for startups and SaaS projects."
+                    </p>
+
+                    <div class="text-yellow-400 text-lg">
+                        ★★★★★
+                    </div>
+
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
+
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/65.jpg" class="w-12 h-12 rounded-full mr-4">
+
+                        <div>
+                            <h4 class="font-semibold">Amit Verma</h4>
+                            <p class="text-sm text-gray-500">Full Stack Developer</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 mb-4">
+                        "The ready-made components helped me launch my website much faster."
+                    </p>
+
+                    <div class="text-yellow-400 text-lg">
+                        ★★★★★
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="bg-purple-50 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <h2 class="text-3xl font-bold text-center text-purple-600 mb-12">
+                Pricing
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+
+                <div class="bg-white p-8 rounded-xl shadow">
+                    <h3 class="text-xl font-semibold">Starter</h3>
+                    <p class="text-4xl text-purple-600 font-bold my-4">$19</p>
+                    <p>Basic templates</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow border-2 border-purple-600">
+                    <h3 class="text-xl font-semibold">Pro</h3>
+                    <p class="text-4xl text-purple-600 font-bold my-4">$49</p>
+                    <p>Full UI library</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow">
+                    <h3 class="text-xl font-semibold">Enterprise</h3>
+                    <p class="text-4xl text-purple-600 font-bold my-4">$99</p>
+                    <p>Unlimited access</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="bg-purple-50 py-20">
+
+        <div class="max-w-4xl mx-auto px-6">
+
+            <h2 class="text-3xl font-bold text-center text-purple-700 mb-12">
+                Frequently Asked Questions
+            </h2>
+
+            <div class="space-y-4">
+
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-xl shadow">
+                    <button onclick="toggleFAQ(1)"
+                        class="w-full flex justify-between items-center p-5 text-left font-semibold text-purple-700">
+                        What is Tailwond.12?
+                        <span id="icon1">+</span>
+                    </button>
+
+                    <div id="faq1" class="hidden px-5 pb-5 text-gray-600">
+                        Tailwond.12 is a collection of ready-made Tailwind CSS UI components and templates designed to
+                        help developers build websites faster.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-xl shadow">
+                    <button onclick="toggleFAQ(2)"
+                        class="w-full flex justify-between items-center p-5 text-left font-semibold text-purple-700">
+                        Are the UI components responsive?
+                        <span id="icon2">+</span>
+                    </button>
+
+                    <div id="faq2" class="hidden px-5 pb-5 text-gray-600">
+                        Yes, every UI component is fully responsive and optimized for mobile, tablet, and desktop
+                        screens.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-xl shadow">
+                    <button onclick="toggleFAQ(3)"
+                        class="w-full flex justify-between items-center p-5 text-left font-semibold text-purple-700">
+                        Can I use the UI kits in commercial projects?
+                        <span id="icon3">+</span>
+                    </button>
+
+                    <div id="faq3" class="hidden px-5 pb-5 text-gray-600">
+                        Yes, our UI kits can be used in both personal and commercial projects depending on your license.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-xl shadow">
+                    <button onclick="toggleFAQ(4)"
+                        class="w-full flex justify-between items-center p-5 text-left font-semibold text-purple-700">
+                        Do I need Tailwind CSS knowledge?
+                        <span id="icon4">+</span>
+                    </button>
+
+                    <div id="faq4" class="hidden px-5 pb-5 text-gray-600">
+                        Basic Tailwind knowledge helps, but most components are copy-paste ready so beginners can also
+                        use them easily.
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="bg-white rounded-xl shadow">
+                    <button onclick="toggleFAQ(5)"
+                        class="w-full flex justify-between items-center p-5 text-left font-semibold text-purple-700">
+                        How do I download the UI components?
+                        <span id="icon5">+</span>
+                    </button>
+
+                    <div id="faq5" class="hidden px-5 pb-5 text-gray-600">
+                        You can browse UI components on Tailwond.12 and download them directly or copy the code into
+                        your project.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+        function toggleFAQ(num) {
+
+            const faq = document.getElementById("faq" + num);
+            const icon = document.getElementById("icon" + num);
+
+            if (faq.classList.contains("hidden")) {
+                faq.classList.remove("hidden");
+                icon.innerHTML = "−";
+            } else {
+                faq.classList.add("hidden");
+                icon.innerHTML = "+";
+            }
+
+        }
+    </script>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-purple-600 text-white py-20">
+        <div class="max-w-xl mx-auto text-center">
+
+            <h2 class="text-3xl font-bold mb-8">Contact Us</h2>
+
+            <form class="space-y-4">
+                <input class="w-full p-3 rounded text-gray-800" placeholder="Name">
+                <input class="w-full p-3 rounded text-gray-800" placeholder="Email">
+                <textarea class="w-full p-3 rounded text-gray-800" placeholder="Message"></textarea>
+
+                <button class="bg-white text-purple-600 px-8 py-3 rounded font-semibold">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="bg-purple-700 text-white pt-16 pb-8">
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+
+            <!-- Logo + About -->
+            <div>
+                <h2 class="text-2xl font-bold mb-4">Tailwond.12</h2>
+                <p class="text-purple-200">
+                    Premium ready-made Tailwind UI designs and components for developers and startups.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-purple-200">
+                    <li><a href="#" class="hover:text-white">Home</a></li>
+                    <li><a href="#" class="hover:text-white">Features</a></li>
+                    <li><a href="#" class="hover:text-white">UI Kits</a></li>
+                    <li><a href="#" class="hover:text-white">Pricing</a></li>
+                    <li><a href="#" class="hover:text-white">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Services</h3>
+                <ul class="space-y-2 text-purple-200">
+                    <li><a href="#" class="hover:text-white">Landing Pages</a></li>
+                    <li><a href="#" class="hover:text-white">Dashboard UI</a></li>
+                    <li><a href="#" class="hover:text-white">Components</a></li>
+                    <li><a href="#" class="hover:text-white">Website Templates</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                <p class="text-purple-200 mb-4">
+                    Subscribe to get updates on new UI templates.
+                </p>
+
+                <div class="flex">
+                    <input type="email" placeholder="Email" class="w-full px-3 py-2 rounded-l text-gray-800">
+
+                    <button class="bg-white text-purple-700 px-4 py-2 rounded-r font-semibold">
+                        Subscribe
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-purple-500 mt-12 pt-6">
+
+            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+
+                <p class="text-purple-200 text-sm">
+                    © 2026 Tailwind.12 — All rights reserved.
+                </p>
+
+                <!-- Social Icons -->
+                <div class="flex space-x-4 text-xl">
+
+                    <a href="#" class="hover:text-purple-300">🌐</a>
+                    <a href="#" class="hover:text-purple-300">🐦</a>
+                    <a href="#" class="hover:text-purple-300">💼</a>
+                    <a href="#" class="hover:text-purple-300">📸</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
